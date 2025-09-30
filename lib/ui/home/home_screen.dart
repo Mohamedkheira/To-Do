@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:todo/core/components/navigation_bottom.dart';
+
+import 'package:todo/ui/home/tabs/list/list_tab.dart';
+import 'package:todo/ui/home/tabs/settings/settings_tab.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List<Widget> tabs = [
+    ListTab(),
+    SettingsTab(),
+  ];
+  late int indexTab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('To Do List')),
+
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: FloatingActionButton(
+
+        onPressed: () {},
+        child: Icon(Icons.add),
+      ),
+      body: tabs[indexTab],
+      bottomNavigationBar: BottomAppBar(
+        color: Theme.of(context).colorScheme.inversePrimary,
+        shape: CircularNotchedRectangle(),
+        notchMargin: 14,
+        elevation: 0,
+        child: BottomNavigationBar(
+          onTap: (value){
+            setState(() {
+              indexTab = value;
+            });
+          },
+          currentIndex: indexTab,
+          items: [
+            NavigationBottom(
+              iconPath: Icon(Icons.format_list_bulleted_outlined),
+              title: '',
+            ),
+            NavigationBottom(iconPath: Icon(Icons.settings_rounded), title: ''),
+          ],
+        ),
+      ),
+    );
+  }
+}
