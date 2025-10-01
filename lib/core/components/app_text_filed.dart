@@ -51,6 +51,9 @@ class _AppTextFiledState extends State<AppTextFiled> {
           decoration: InputDecoration(
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             hintText: widget.hint,
+            errorStyle: TextStyle(
+              color: Colors.red,
+            ),
 
             suffixIcon: widget.securePassword
                 ? InkWell(

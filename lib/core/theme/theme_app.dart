@@ -94,6 +94,12 @@ class AppTheme {
         fontSize: 18,
         fontWeight: FontWeights.medium,
         color: AppColors.whiteColor
+      ),
+      displayMedium: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 18,
+          fontWeight: FontWeights.regular,
+          color: AppColors.whiteColor
       )
     ),
 
