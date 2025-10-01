@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-class FontWeights{
+abstract class FontWeights{
   static const black = FontWeight.w900;
   static const extraBold = FontWeight.w800;
   static const bold = FontWeight.w700;

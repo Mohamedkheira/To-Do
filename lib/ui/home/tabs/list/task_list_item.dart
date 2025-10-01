@@ -13,7 +13,6 @@ class TasksListItem extends StatelessWidget {
       startActionPane: ActionPane(
         extentRatio: 0.3,
           motion: BehindMotion(),
-     openThreshold: 0.2,
           children: [
             SlidableAction(onPressed: (value){},
               icon: Icons.delete,
