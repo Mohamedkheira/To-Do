@@ -10,7 +10,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Future.delayed(Duration(microseconds: 1500),(){
-      Navigator.pushReplacementNamed(context, RouteManager.homeRoute);
+      Navigator.pushReplacementNamed(context, RouteManager.loginRoute);
     });
     return Scaffold(
       body: Center(

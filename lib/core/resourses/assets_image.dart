@@ -1,5 +1,4 @@
-class AssetsImage{
-
+abstract class AssetsImage{
   static String logo ='assets/images/logo.png';
-  static String checkIcon ='assets/images/Icon_check.png';
+  static String logoRoute ='assets/images/route_logo.png';
 }

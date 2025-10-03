@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:todo/core/components/navigation_bottom.dart';
+import 'package:todo/core/providers/auth_provider.dart';
+import 'package:todo/core/resourses/route_manager.dart';
 
 import 'package:todo/ui/home/tabs/list/list_tab.dart';
 import 'package:todo/ui/home/tabs/settings/settings_tab.dart';
@@ -20,12 +23,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+  var provider = Provider.of<AppAuthProvider>(context);
     return Scaffold(
-      appBar: AppBar(title: Text('To Do List')),
+      appBar: AppBar(title: Text('To Do List'),
+        actions: [
+          IconButton(onPressed: (){
+            provider.logout();
+            Navigator.pushReplacementNamed(context, RouteManager.loginRoute);
+          }, icon: Icon(Icons.logout))
+        ],
+      ),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
-
         onPressed: () {},
         child: Icon(Icons.add),
       ),
@@ -35,7 +45,9 @@ class _HomeScreenState extends State<HomeScreen> {
         shape: CircularNotchedRectangle(),
         notchMargin: 14,
         elevation: 0,
+
         child: BottomNavigationBar(
+         enableFeedback: false,
           onTap: (value){
             setState(() {
               indexTab = value;

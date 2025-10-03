@@ -16,6 +16,7 @@ class AppTheme {
       inversePrimary: AppColors.whiteColor,
       onSurface: AppColors.blackColor,
     ),
+
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: Colors.blue,
       shape: RoundedRectangleBorder(
@@ -87,7 +88,33 @@ class AppTheme {
         fontSize: 12,
         color: AppColors.textGrey,
       ),
+
+      titleMedium: TextStyle(
+        fontFamily: 'Poppins',
+        fontSize: 18,
+        fontWeight: FontWeights.medium,
+        color: AppColors.whiteColor
+      ),
+      displayMedium: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 18,
+          fontWeight: FontWeights.regular,
+          color: AppColors.whiteColor
+      ),
+      displaySmall:  TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.regular,
+          color: AppColors.blueColor
+      ),
+      labelMedium: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.medium,
+          color: AppColors.blackColor
+      ),
     ),
+
   );
 
   // Dark Theme
