@@ -10,6 +10,7 @@ abstract class AppColors{
   static final Color textGrey = Color(0XFF363636);
   static final Color deleteColor = Color(0XFFEC4B4B);
   static final Color mainRoute = Color(0XFF004182);
+  static final Color wrongColor = Color(0XFFEC4B4B);
 
 
 

@@ -100,7 +100,19 @@ class AppTheme {
           fontSize: 18,
           fontWeight: FontWeights.regular,
           color: AppColors.whiteColor
-      )
+      ),
+      displaySmall:  TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.regular,
+          color: AppColors.blueColor
+      ),
+      labelMedium: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.medium,
+          color: AppColors.blackColor
+      ),
     ),
 
   );
