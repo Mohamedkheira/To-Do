@@ -4,6 +4,7 @@ import 'package:todo/core/resourses/app_colors.dart';
 import '../resourses/font_wights.dart';
 
 typedef Validation = String? Function(String? text);
+
 class AppTextFiled extends StatefulWidget {
   final String title;
   final String hint;
@@ -51,9 +52,7 @@ class _AppTextFiledState extends State<AppTextFiled> {
           decoration: InputDecoration(
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             hintText: widget.hint,
-            errorStyle: TextStyle(
-              color: Colors.red,
-            ),
+            errorStyle: TextStyle(color: Colors.red),
 
             suffixIcon: widget.securePassword
                 ? InkWell(
@@ -63,14 +62,8 @@ class _AppTextFiledState extends State<AppTextFiled> {
                       });
                     },
                     child: isVisible
-                        ? Icon(
-                            Icons.visibility_outlined,
-                            color: AppColors.blueColor,
-                          )
-                        : Icon(
-                            Icons.visibility_off_outlined,
-                            color: AppColors.blueColor,
-                          ),
+                        ? Icon(Icons.visibility_outlined)
+                        : Icon(Icons.visibility_off_outlined),
                   )
                 : null,
             helperStyle: Theme.of(context).textTheme.titleMedium?.copyWith(

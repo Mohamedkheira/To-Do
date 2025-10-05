@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:todo/core/components/navigation_bottom.dart';
 import 'package:todo/core/providers/auth_provider.dart';
 import 'package:todo/core/resourses/route_manager.dart';
+import 'package:todo/ui/home/tabs/list/add_task_list.dart';
 
 import 'package:todo/ui/home/tabs/list/list_tab.dart';
 import 'package:todo/ui/home/tabs/settings/settings_tab.dart';
@@ -25,7 +26,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
   var provider = Provider.of<AppAuthProvider>(context);
     return Scaffold(
-      appBar: AppBar(title: Text('To Do List'),
+      appBar: AppBar(
+        title: Text('To Do: ${provider.addUser?.fullName} '),
         actions: [
           IconButton(onPressed: (){
             provider.logout();
@@ -34,9 +36,12 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
 
+
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+         showAddTaskButtonSheet();
+        },
         child: Icon(Icons.add),
       ),
       body: tabs[indexTab],
@@ -64,5 +69,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  void showAddTaskButtonSheet() {
+    showModalBottomSheet(context: context, builder: (context) {
+      return AddTaskList();
+    },);
   }
 }

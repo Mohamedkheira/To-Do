@@ -68,7 +68,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           if (text?.trim().isEmpty == true) {
                             return 'Please Check your email';
                           }
-                          if (emailValidation(text ?? "not fined")) {
+                          if (emailValidation(text?.trim() ?? "not fined")) {
                             return 'Enter valid email';
                           }
                           return null;
@@ -174,19 +174,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
     var authProvider = Provider.of<AppAuthProvider>(context,listen: false);
     try {
       showLoadingDialog(context,massage: 'Please Wait...');
-      final credential = await authProvider.createUserWithEmailAndPassword(
+      final addUser = await authProvider.createUserWithEmailAndPassword(
           email.text,
-          password.text
+          password.text,
+        fullName.text,
       );
       hideLoading(context);
-      showMassageDialog(
-        context,
-        massage: 'Welcome User Create Successfully',
-        posActionButton: () {
-          Navigator.pushReplacementNamed(context, RouteManager.homeRoute);
-        },
-        posActionTitle: 'ok',
-      );
+      if(addUser==null){
+        showMassageDialog(
+          context,
+          massage: 'Something want wrong',
+          posActionButton: () {
+            createAccount();
+          },
+          posActionTitle: 'try again',
+        );
+        return;
+      }
+        showMassageDialog(
+          context,
+          massage: 'Welcome User Create Successfully',
+          posActionButton: () {
+            Navigator.pushReplacementNamed(context, RouteManager.homeRoute);
+          },
+          posActionTitle: 'ok',
+        );
 
     } on FirebaseAuthException catch (e) {
       String massage = 'Some Think Wrong ';

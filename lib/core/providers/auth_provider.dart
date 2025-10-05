@@ -1,49 +1,75 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:todo/core/data_base/collcetions/user_collcetion.dart';
+import 'package:todo/core/data_base/model/add_user.dart';
 
 class AppAuthProvider extends ChangeNotifier {
-  User? firebaseUser;
+  UserCollection userCollection = UserCollection();
+  User? authUser;
+  AddUser? addUser;
 
-  AppAuthProvider(){
-    firebaseUser = FirebaseAuth.instance.currentUser;
+  AppAuthProvider() {
+    authUser = FirebaseAuth.instance.currentUser;
+    if (authUser != null) {
+      signInWithUid(authUser!.uid);
+    }
   }
 
+  void signInWithUid(String uid) async {
+    addUser = await userCollection.readData(uid);
+    notifyListeners();
+  }
 
   bool isLoggedIn() {
-    return firebaseUser != null;
+    return authUser != null;
   }
+
   void login(User newUser) {
-    firebaseUser = newUser;
+    authUser = newUser;
   }
 
   void logout() {
-    firebaseUser = null;
+    authUser = null;
     FirebaseAuth.instance.signOut();
   }
 
-
-  Future<UserCredential> createUserWithEmailAndPassword(String email, String password) async {
+  Future<AddUser?> createUserWithEmailAndPassword(
+    String email,
+    String password,
+    String fullName,
+  ) async {
     UserCredential credential = await FirebaseAuth.instance
         .createUserWithEmailAndPassword(
-          email: email,
-          password: password,
-        );
-    if(credential.user !=null){
+        email: email,
+        password: password
+     );
+    if (credential.user != null) {
       login(credential.user!);
+      // insert from firebase
+      addUser = AddUser(
+        authId: credential.user?.uid,
+        email: email,
+        fullName: fullName,
+      );
+      var result = await userCollection.createUser(addUser!);
+      return addUser!;
     }
 
-    return credential;
+    return null;
   }
-  Future<UserCredential> signInWithEmailAndPassword(String email, String password) async {
-    UserCredential credential = await FirebaseAuth.instance
-        .signInWithEmailAndPassword(
-          email: email,
-          password: password,
-        );
 
-    if(credential.user !=null){
+  Future<AddUser?> signInWithEmailAndPassword(
+    String email,
+    String password,
+  ) async {
+    UserCredential credential = await FirebaseAuth.instance
+        .signInWithEmailAndPassword(email: email, password: password);
+
+    if (credential.user != null) {
       login(credential.user!);
+      // sign from database
+      addUser = await userCollection.readData(credential.user!.uid);
     }
-    return credential;
+      return addUser;
   }
 }

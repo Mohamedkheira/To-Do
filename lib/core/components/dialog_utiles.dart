@@ -58,7 +58,6 @@ void showLoadingDialog(BuildContext context ,{required String massage , bool isC
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           CircularProgressIndicator(
-            color: AppColors.blueColor,
           ),
           Text(massage,style: Theme.of(context).textTheme.labelMedium),
         ],

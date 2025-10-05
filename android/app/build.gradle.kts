@@ -12,6 +12,7 @@ android {
     namespace = "com.example.todo"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+//    multiDexEnabled = true
 //    ndkVersion = "27.0.12077973"
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -46,4 +47,9 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    val multidex_version = "2.0.1"
+    implementation("androidx.multidex:multidex:$multidex_version")
 }

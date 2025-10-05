@@ -51,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             if (text?.trim().isEmpty == true) {
                               return 'Your Email Is Not Found';
                             }
-                            if (emailValidation(text ?? "Not Found")) {
+                            if (emailValidation(text?.trim() ?? "Not Found")) {
                               return 'Enter Valid Email';
                             }
                             return null;
@@ -139,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void login() {
-    if (formKey.currentState?.validate == false) {
+    if (formKey.currentState!.validate == false) {
       return;
     }
     loginAccount();
@@ -150,11 +150,22 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       showLoadingDialog(context, massage: 'Please Wait...');
-      final credential = await authProvider.signInWithEmailAndPassword(
+      final addUser = await authProvider.signInWithEmailAndPassword(
         email.text,
         password.text,
       );
       hideLoading(context);
+      if (addUser == null) {
+        showMassageDialog(
+          context,
+          massage: 'Something Want Wrong',
+          posActionButton: () {
+            login();
+          },
+          posActionTitle: 'try again',
+        );
+        return;
+      }
       showMassageDialog(
         context,
         massage: 'logged in Successfully',
