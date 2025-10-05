@@ -7,10 +7,9 @@ class ListTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 34,horizontal: 34),
-      child: ListView.separated(
+      padding: const EdgeInsets.symmetric(horizontal: 34),
+      child: ListView.builder(
           itemBuilder: (context, index) => TasksListItem(),
-          separatorBuilder: (_, __) => Container(height: 44,),
           itemCount: 10),
     );
   }

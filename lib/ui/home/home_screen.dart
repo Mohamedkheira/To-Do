@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:todo/core/components/navigation_bottom.dart';
 import 'package:todo/core/providers/auth_provider.dart';
 import 'package:todo/core/resourses/route_manager.dart';
-import 'package:todo/ui/home/tabs/list/add_task_list.dart';
+import 'package:todo/ui/home/add_task_list.dart';
 
 import 'package:todo/ui/home/tabs/list/list_tab.dart';
 import 'package:todo/ui/home/tabs/settings/settings_tab.dart';
@@ -39,6 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
+
         onPressed: () {
          showAddTaskButtonSheet();
         },
@@ -46,10 +47,14 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: tabs[indexTab],
       bottomNavigationBar: BottomAppBar(
+
         color: Theme.of(context).colorScheme.inversePrimary,
         shape: CircularNotchedRectangle(),
+
         notchMargin: 14,
         elevation: 0,
+
+
 
         child: BottomNavigationBar(
          enableFeedback: false,

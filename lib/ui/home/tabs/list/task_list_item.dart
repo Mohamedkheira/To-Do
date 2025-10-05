@@ -25,6 +25,9 @@ class TasksListItem extends StatelessWidget {
             ),
           ]),
       child: Container(
+        margin: EdgeInsetsDirectional.only(
+          top: 40,
+        ),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.inversePrimary,
               borderRadius: BorderRadius.circular(15),

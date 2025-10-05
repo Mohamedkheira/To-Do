@@ -12,21 +12,21 @@ class AppTheme {
       primary: AppColors.lightPrimary,
       secondary: AppColors.secondaryColor,
       onPrimaryContainer: AppColors.lightPrimary,
-      onSecondary: Colors.white,
+      onSecondary: AppColors.whiteColor,
       inversePrimary: AppColors.whiteColor,
       onSurface: AppColors.blackColor,
     ),
 
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: Colors.blue,
+      backgroundColor: AppColors.lightPrimary,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(50),
-        side: BorderSide(color: Colors.white, width: 4),
+        side: BorderSide(color: AppColors.whiteColor, width: 4),
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       selectedItemColor: AppColors.lightPrimary,
-      unselectedItemColor: Colors.grey,
+      unselectedItemColor: AppColors.greyColor,
       backgroundColor: Colors.transparent,
       elevation: 0,
       selectedIconTheme: IconThemeData(size: 30),
@@ -45,14 +45,14 @@ class AppTheme {
         fontFamily: 'Poppins',
         fontWeight: FontWeights.bold,
         fontSize: 22,
-        color: Colors.white,
+        color: AppColors.whiteColor,
       ),
     ),
 
     // text Theme light
     textTheme: TextTheme(
       titleLarge: TextStyle(
-        color: Colors.black,
+        color: AppColors.blackColor,
         fontSize: 14,
         fontWeight: FontWeights.bold,
       ),
@@ -71,7 +71,7 @@ class AppTheme {
       ),
       headlineSmall: TextStyle(
         fontFamily: 'Inter',
-        color: Colors.black,
+        color: AppColors.blackColor,
         fontSize: 20,
         fontWeight: FontWeights.regular,
       ),
@@ -113,6 +113,21 @@ class AppTheme {
           fontWeight: FontWeights.medium,
           color: AppColors.blackColor
       ),
+
+      labelLarge: TextStyle(
+        fontFamily: 'Poppins',
+        fontWeight: FontWeights.bold,
+        fontSize: 18,
+        color: AppColors.blackColor,
+      ),
+      titleSmall: TextStyle(
+        fontFamily: 'Inter',
+        color: AppColors.blackColor,
+        fontSize: 20,
+        fontWeight: FontWeights.regular,
+      ),
+
+
     ),
 
   );
@@ -134,7 +149,7 @@ class AppTheme {
     ),
     useMaterial3: false,
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: Colors.blue,
+      backgroundColor: AppColors.lightPrimary,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(50),
         side: BorderSide(color: Colors.black, width: 4),
@@ -143,17 +158,17 @@ class AppTheme {
     appBarTheme: AppBarTheme(
       titleSpacing: 50,
       toolbarHeight: 150,
-      backgroundColor: Colors.blue,
+      backgroundColor: AppColors.lightPrimary,
       titleTextStyle: TextStyle(
         fontFamily: 'Poppins',
         fontWeight: FontWeights.bold,
         fontSize: 22,
-        color: Colors.black,
+        color: AppColors.blackColor,
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       selectedItemColor: AppColors.lightPrimary,
-      unselectedItemColor: Colors.white,
+      unselectedItemColor: AppColors.whiteColor,
       backgroundColor: Colors.transparent,
       elevation: 0,
       selectedIconTheme: IconThemeData(size: 30),
@@ -164,7 +179,7 @@ class AppTheme {
     textTheme: TextTheme(
       titleLarge: TextStyle(
         fontFamily: 'Poppins',
-        color: Colors.white,
+        color: AppColors.whiteColor,
         fontSize: 14,
         fontWeight: FontWeights.bold,
       ),
@@ -182,7 +197,7 @@ class AppTheme {
       ),
       headlineSmall: TextStyle(
         fontFamily: 'Inter',
-        color: Colors.white,
+        color: AppColors.whiteColor,
         fontSize: 20,
         fontWeight: FontWeights.regular,
       ),
@@ -200,7 +215,18 @@ class AppTheme {
         color: AppColors.whiteColor,
       ),
 
-
+      labelLarge: TextStyle(
+        fontFamily: 'Poppins',
+        fontWeight: FontWeights.bold,
+        fontSize: 18,
+        color: AppColors.whiteColor,
+      ),
+      titleSmall: TextStyle(
+        fontFamily: 'Inter',
+        color: AppColors.whiteColor,
+        fontSize: 20,
+        fontWeight: FontWeights.regular,
+      ),
 
 
     ),
