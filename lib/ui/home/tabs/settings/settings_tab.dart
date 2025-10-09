@@ -21,7 +21,7 @@ class SettingsTab extends StatelessWidget {
             margin: EdgeInsets.symmetric(horizontal: 18, vertical: 17),
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              border: Border.all(color: AppColors.blueColor),
+              border: Border.all(),
               color: AppColors.whiteColor,
             ),
             child: Row(
@@ -44,7 +44,7 @@ class SettingsTab extends StatelessWidget {
               margin: EdgeInsets.symmetric(horizontal: 18, vertical: 17),
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
-                border: Border.all(color: AppColors.blueColor),
+                border: Border.all(),
                 color: AppColors.whiteColor,
               ),
               child: Row(
@@ -66,6 +66,12 @@ class SettingsTab extends StatelessWidget {
 
   void showThemeButtonSheet(BuildContext context) {
     showModalBottomSheet(
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusDirectional.only(
+            topStart: Radius.circular(20),
+            topEnd: Radius.circular(20),
+          )
+      ),
       context: context,
       builder: (context) => ThemeButtonSheet(),
     );

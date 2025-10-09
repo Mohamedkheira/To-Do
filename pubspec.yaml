@@ -39,7 +39,26 @@ dependencies:
   provider: ^6.1.5+1
   flutter_slidable: ^4.0.3
   shared_preferences: ^2.5.3
+  firebase_core: ^4.1.1
+  firebase_auth: ^6.1.0
+  cloud_firestore: ^6.0.2
+  intl: ^0.20.2
+  flutter_launcher_icons: ^0.14.4
 
+
+flutter_launcher_icons:
+  android: "Todo"
+  ios: true
+  image_path: "assets/icon/icon.png"
+  image_path_android: "assets/icon/icon.png"
+  image_path_ios: "assets/icon/icon.png"
+  web:
+    generate: true
+    image_path: "assets/icon/icon.png"
+  macos:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    icon_size: 48
 
 dev_dependencies:
   flutter_test:
@@ -83,12 +102,12 @@ flutter:
      - family: Poppins
        fonts:
          - asset: assets/fonts/Poppins-Bold.ttf
-           weight: 700
+
 
      - family: Inter
        fonts:
          - asset: assets/fonts/Inter_18pt-Regular.ttf
-           weight: 700
+
      - family: Roboto
        fonts:
          - asset: assets/fonts/Roboto-Regular.ttf

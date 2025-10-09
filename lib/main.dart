@@ -1,20 +1,34 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:todo/core/providers/auth_provider.dart';
+import 'package:todo/core/providers/task_provider.dart';
 import 'package:todo/core/providers/theme_provider.dart';
 import 'package:todo/core/resourses/route_manager.dart';
+import 'package:todo/firebase_options.dart';
+import 'package:todo/ui/home/edite/edite_screen.dart';
 import 'package:todo/ui/home/home_screen.dart';
+import 'package:todo/ui/login/login_screen.dart';
+import 'package:todo/ui/register/register_screen.dart';
 import 'package:todo/ui/splash/splash_screen.dart';
 
 import 'core/theme/theme_app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // --> App to build because
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform
+  );
   // var sharedPreferences = await SharedPreferences.getInstance();
   runApp(
     MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (context) => ThemeProvider(),
+          ),
+          ChangeNotifierProvider(create: (context) => AppAuthProvider(),
+          ),
+          ChangeNotifierProvider(create: (context) => TaskProvider(),
           ),
         ],
         child: const MyApp()),
@@ -27,7 +41,8 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-  ThemeProvider themeProvider = Provider.of<ThemeProvider>(context);
+  var themeProvider = Provider.of<ThemeProvider>(context);
+  var appAuthProvider = Provider.of<AppAuthProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
@@ -36,8 +51,11 @@ class MyApp extends StatelessWidget {
       routes: {
         RouteManager.splashRoute: (_) => SplashScreen(),
         RouteManager.homeRoute: (_) => HomeScreen(),
+        RouteManager.registerRoute: (_) => RegisterScreen(),
+        RouteManager.loginRoute: (_) => LoginScreen(),
+        RouteManager.editeRoute: (_) => EditeScreen(),
       },
-      initialRoute: RouteManager.splashRoute,
+      initialRoute: appAuthProvider.isLoggedIn()?RouteManager.homeRoute : RouteManager.loginRoute,
     );
   }
 }
