@@ -127,6 +127,13 @@ class AppTheme {
         fontWeight: FontWeights.regular,
       ),
 
+      displayLarge: TextStyle(
+        fontFamily: 'Poppins',
+        fontWeight: FontWeights.bold,
+        fontSize: 22,
+        color: AppColors.greenColor,
+      ),
+
 
     ),
 
@@ -226,6 +233,39 @@ class AppTheme {
         color: AppColors.whiteColor,
         fontSize: 20,
         fontWeight: FontWeights.regular,
+      ),
+      displayLarge: TextStyle(
+        fontFamily: 'Poppins',
+        fontWeight: FontWeights.bold,
+        fontSize: 22,
+        color: AppColors.greenColor,
+      ),
+
+
+
+      displayMedium: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 18,
+          fontWeight: FontWeights.regular,
+          color: AppColors.whiteColor
+      ),
+      displaySmall:  TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.regular,
+          color: AppColors.lightPrimary
+      ),
+      labelMedium: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.medium,
+          color: AppColors.whiteColor
+      ),
+      titleMedium: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 18,
+          fontWeight: FontWeights.medium,
+          color: AppColors.whiteColor
       ),
 
 

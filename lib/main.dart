@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todo/core/providers/auth_provider.dart';
+import 'package:todo/core/providers/task_provider.dart';
 import 'package:todo/core/providers/theme_provider.dart';
 import 'package:todo/core/resourses/route_manager.dart';
 import 'package:todo/firebase_options.dart';
+import 'package:todo/ui/home/edite/edite_screen.dart';
 import 'package:todo/ui/home/home_screen.dart';
 import 'package:todo/ui/login/login_screen.dart';
 import 'package:todo/ui/register/register_screen.dart';
@@ -25,6 +27,8 @@ void main() async {
           ChangeNotifierProvider(create: (context) => ThemeProvider(),
           ),
           ChangeNotifierProvider(create: (context) => AppAuthProvider(),
+          ),
+          ChangeNotifierProvider(create: (context) => TaskProvider(),
           ),
         ],
         child: const MyApp()),
@@ -49,6 +53,7 @@ class MyApp extends StatelessWidget {
         RouteManager.homeRoute: (_) => HomeScreen(),
         RouteManager.registerRoute: (_) => RegisterScreen(),
         RouteManager.loginRoute: (_) => LoginScreen(),
+        RouteManager.editeRoute: (_) => EditeScreen(),
       },
       initialRoute: appAuthProvider.isLoggedIn()?RouteManager.homeRoute : RouteManager.loginRoute,
     );

@@ -16,49 +16,44 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<Widget> tabs = [
-    ListTab(),
-    SettingsTab(),
-  ];
+  List<Widget> tabs = [ListTab(), SettingsTab()];
   late int indexTab = 0;
 
   @override
   Widget build(BuildContext context) {
-  var provider = Provider.of<AppAuthProvider>(context);
+    var provider = Provider.of<AppAuthProvider>(context);
     return Scaffold(
       appBar: AppBar(
         title: Text('To Do: ${provider.addUser?.fullName} '),
         actions: [
-          IconButton(onPressed: (){
-            provider.logout();
-            Navigator.pushReplacementNamed(context, RouteManager.loginRoute);
-          }, icon: Icon(Icons.logout))
+          IconButton(
+            onPressed: () {
+              provider.logout();
+              Navigator.pushReplacementNamed(context, RouteManager.loginRoute);
+            },
+            icon: Icon(Icons.logout),
+          ),
         ],
       ),
 
-
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
-
         onPressed: () {
-         showAddTaskButtonSheet();
+          showAddTaskButtonSheet();
         },
         child: Icon(Icons.add),
       ),
       body: tabs[indexTab],
       bottomNavigationBar: BottomAppBar(
-
         color: Theme.of(context).colorScheme.inversePrimary,
         shape: CircularNotchedRectangle(),
 
         notchMargin: 14,
         elevation: 0,
 
-
-
         child: BottomNavigationBar(
-         enableFeedback: false,
-          onTap: (value){
+          enableFeedback: false,
+          onTap: (value) {
             setState(() {
               indexTab = value;
             });
@@ -69,7 +64,8 @@ class _HomeScreenState extends State<HomeScreen> {
               iconPath: Icon(Icons.format_list_bulleted_outlined),
               title: '',
             ),
-            NavigationBottom(iconPath: Icon(Icons.settings_rounded), title: ''),
+            NavigationBottom(
+                iconPath: Icon(Icons.settings_rounded), title: ''),
           ],
         ),
       ),
@@ -77,8 +73,18 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void showAddTaskButtonSheet() {
-    showModalBottomSheet(context: context, builder: (context) {
-      return AddTaskList();
-    },);
+    showModalBottomSheet(
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: Radius.circular(20),
+          topEnd: Radius.circular(20),
+        )
+      ),
+      context: context,
+      builder: (context) {
+        return AddTaskList();
+      },
+    );
   }
 }

@@ -19,4 +19,6 @@ class UserCollection{
     var docSnapshot = await doc.get();
     return docSnapshot.data();
   }
+
+
 }

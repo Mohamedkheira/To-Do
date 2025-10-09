@@ -66,6 +66,12 @@ class SettingsTab extends StatelessWidget {
 
   void showThemeButtonSheet(BuildContext context) {
     showModalBottomSheet(
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusDirectional.only(
+            topStart: Radius.circular(20),
+            topEnd: Radius.circular(20),
+          )
+      ),
       context: context,
       builder: (context) => ThemeButtonSheet(),
     );

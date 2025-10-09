@@ -4,6 +4,7 @@ import 'package:todo/core/resourses/app_colors.dart';
 import '../resourses/font_wights.dart';
 
 typedef Validation = String? Function(String? text);
+typedef ChangeText = String? Function(String? text);
 
 class MaterialTextFiled extends StatefulWidget {
   final String label;
@@ -14,6 +15,8 @@ class MaterialTextFiled extends StatefulWidget {
   final int lines;
   final VoidCallback? onClick;
   final bool editable;
+  final String? initialText;
+  final ChangeText? changeText;
 
   const MaterialTextFiled({
     super.key,
@@ -25,6 +28,8 @@ class MaterialTextFiled extends StatefulWidget {
     this.lines = 1,
     this.onClick,
     this.editable = true,
+    this.initialText,
+    this.changeText,
   });
 
   @override
@@ -43,6 +48,8 @@ class MaterialTextFiledState extends State<MaterialTextFiled> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      initialValue: widget.initialText,
+      onChanged: widget.changeText,
       onTap: (){
         widget.onClick?.call();
       },
@@ -82,7 +89,7 @@ class MaterialTextFiledState extends State<MaterialTextFiled> {
         fontWeight: FontWeights.regular,
       ),
 
-      maxLength: widget.lines,
+      maxLines: widget.lines,
     );
   }
 }

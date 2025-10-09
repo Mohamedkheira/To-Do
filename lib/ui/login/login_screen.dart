@@ -61,6 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         AppTextFiled(
                           title: 'Password',
                           hint: 'Enter Your Password',
+                          securePassword: true,
                           controller: password,
                           validation: (text) {
                             if (text?.trim().isEmpty == true) {
