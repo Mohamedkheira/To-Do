@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:todo/core/data_base/collcetions/task_collcetion.dart';
 import 'package:todo/core/data_base/model/add_task.dart';
+import 'package:todo/ui/app_data_utils.dart';
 
 class TaskProvider extends ChangeNotifier {
 
   var taskCollection = TaskCollection();
 
 
-  Future<List<Task>> getAllTasks(String userId) async {
-   var taskList = await taskCollection.getAllTasks(userId);
+  Future<List<Task>> getAllTasks(String userId,DateTime selectedDate) async {
+   var taskList = await taskCollection.getAllTasks(userId,selectedDate.dateOnly(),);
     return taskList ;
 
   }

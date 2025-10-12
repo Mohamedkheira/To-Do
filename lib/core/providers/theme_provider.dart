@@ -3,30 +3,31 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeProvider extends ChangeNotifier{
-  ThemeMode currentTheme = ThemeMode.light;
+  late ThemeMode currentTheme;
   static const themeKey = 'theme';
-  // final SharedPreferences prefs;
-  //
-  // ThemeProvider(this.prefs){
-  //   readSavedTheme();
-  // }
+
+  final SharedPreferences prefs;
+
+  ThemeProvider(this.prefs){
+    readSavedTheme();
+  }
 
 
   void getChangeTheme(ThemeMode newTheme){
     currentTheme = newTheme;
     notifyListeners();
-    // savedTheme();
+    savedTheme();
   }
 
-  // void readSavedTheme() async {
-  //
-  //   var isDark = prefs.getBool(themeKey)?? false;
-  //   currentTheme = isDark ? ThemeMode.light : ThemeMode.dark;
-  // }
+  void readSavedTheme() async {
 
-  // void savedTheme() async{
-  //   await prefs.setBool(themeKey, isDarkEnabled());
-  // }
+    var isDark = prefs.getBool(themeKey)?? false;
+    currentTheme = isDark ? ThemeMode.light : ThemeMode.dark;
+  }
+
+  void savedTheme() async{
+    await prefs.setBool(themeKey, isDarkEnabled());
+  }
 
   bool isDarkEnabled(){
     return currentTheme == ThemeMode.dark;
@@ -34,6 +35,10 @@ class ThemeProvider extends ChangeNotifier{
 
   String getThemeTitleChange(){
     return currentTheme == ThemeMode.light ? 'light' : 'Dark';
+  }
+
+  static ThemeProvider get(BuildContext context){
+    return Provider.of<ThemeProvider>(context);
   }
 
 

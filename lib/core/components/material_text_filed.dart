@@ -48,6 +48,7 @@ class MaterialTextFiledState extends State<MaterialTextFiled> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+
       initialValue: widget.initialText,
       onChanged: widget.changeText,
       onTap: (){
@@ -55,6 +56,7 @@ class MaterialTextFiledState extends State<MaterialTextFiled> {
       },
       enableInteractiveSelection: widget.editable,
       focusNode: FocusNode(),
+
       decoration: InputDecoration(
         floatingLabelBehavior: FloatingLabelBehavior.auto,
         labelText: widget.label,

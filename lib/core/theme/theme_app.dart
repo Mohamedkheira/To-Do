@@ -15,6 +15,7 @@ class AppTheme {
       onSecondary: AppColors.whiteColor,
       inversePrimary: AppColors.whiteColor,
       onSurface: AppColors.blackColor,
+      inverseSurface: AppColors.blackColor,
     ),
 
     floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -38,9 +39,13 @@ class AppTheme {
       style: ElevatedButton.styleFrom(backgroundColor: AppColors.lightPrimary),
     ),
     appBarTheme: AppBarTheme(
+      elevation: 0,
+      toolbarHeight: 100,
       titleSpacing: 50,
-      toolbarHeight: 150,
       backgroundColor: AppColors.lightPrimary,
+      iconTheme: IconThemeData(
+        color: AppColors.whiteColor,
+      ),
       titleTextStyle: TextStyle(
         fontFamily: 'Poppins',
         fontWeight: FontWeights.bold,
@@ -133,7 +138,12 @@ class AppTheme {
         fontSize: 22,
         color: AppColors.greenColor,
       ),
-
+      labelSmall: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 15,
+          fontWeight: FontWeights.bold,
+          color: AppColors.blackColor
+      ),
 
     ),
 
@@ -153,6 +163,8 @@ class AppTheme {
       onSecondary: Colors.black,
       inversePrimary: AppColors.blackColor,
       onSurface: AppColors.whiteColor,
+      inverseSurface: AppColors.whiteColor,
+
     ),
     useMaterial3: false,
     floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -164,7 +176,11 @@ class AppTheme {
     ),
     appBarTheme: AppBarTheme(
       titleSpacing: 50,
-      toolbarHeight: 150,
+      elevation: 0,
+      toolbarHeight: 100,
+      iconTheme: IconThemeData(
+        color: AppColors.blackColor,
+      ),
       backgroundColor: AppColors.lightPrimary,
       titleTextStyle: TextStyle(
         fontFamily: 'Poppins',
@@ -254,6 +270,12 @@ class AppTheme {
           fontSize: 14,
           fontWeight: FontWeights.regular,
           color: AppColors.lightPrimary
+      ),
+      labelSmall: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 15,
+          fontWeight: FontWeights.bold,
+          color: AppColors.whiteColor
       ),
       labelMedium: TextStyle(
           fontFamily: 'Roboto',

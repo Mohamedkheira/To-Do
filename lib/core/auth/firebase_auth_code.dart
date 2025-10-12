@@ -4,5 +4,4 @@ abstract class FireBaseAuthCode{
   static const String emailNotFound = 'email-not-found';
   static const String wrongPassword = 'wrong-password';
   static const String invalidCredential = 'Invalid Credential';
-
 }

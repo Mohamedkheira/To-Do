@@ -1,0 +1,20 @@
+{
+  "todoTitle": "مهام",
+  "language": "اللغة",
+  "theme": "المظهر",
+  "light": "نهاري",
+  "dark": "ليلي",
+  "arabicTitle": "العربية",
+  "englishTitle": "الأنجليزية",
+  "addTask": "أضافة مهمة جديدة",
+  "editeTask": "تعديل المهمة",
+  "titleTask": "أدخل عنوان المهمة",
+  "descriptionTask": "أدخل التفاصيل ",
+  "addButton": "اضافة",
+  "taskTime": "الوقت المحدد",
+  "taskDate": "التاريخ",
+  "applyButton": "أوافق",
+  "taskName": "عنوان المهمة",
+  "detailsTask": "تفاصيل المهمة",
+  "done": "تمت!"
+}

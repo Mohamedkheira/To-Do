@@ -10,6 +10,7 @@ import 'package:todo/core/providers/auth_provider.dart';
 import 'package:todo/core/providers/task_provider.dart';
 import 'package:todo/core/resourses/app_colors.dart';
 import 'package:todo/core/resourses/font_wights.dart';
+import 'package:todo/core/theme/locale_utils.dart';
 import 'package:todo/ui/app_data_utils.dart';
 
 class AddTaskList extends StatefulWidget {
@@ -48,8 +49,8 @@ class _AddTaskListState extends State<AddTaskList> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 20,
               children: [
-                Text('Add New Task', style: Theme.of(context).textTheme.labelLarge,textAlign: TextAlign.center,),
-                MaterialTextFiled(label: 'enter your task Title',
+                Text(appLocalizations(context).addTask, style: Theme.of(context).textTheme.labelLarge,textAlign: TextAlign.center,),
+                MaterialTextFiled(label: appLocalizations(context).titleTask,
                 controller: title,
                   validation: (text) {
                   if(text ==null || text.trim().isEmpty){
@@ -58,7 +59,7 @@ class _AddTaskListState extends State<AddTaskList> {
                     return null;
                   },
                 ),
-                MaterialTextFiled(label: 'enter your task Details', lines: 3,
+                MaterialTextFiled(label: appLocalizations(context).descriptionTask, lines: 3,
                   controller: description,
                   validation: (text) {
                     if(text ==null || text.trim().isEmpty){
@@ -71,7 +72,7 @@ class _AddTaskListState extends State<AddTaskList> {
                   children: [
                     Expanded(
                       child: DateTimeFiled(
-                        title: 'Task Date',
+                        title: appLocalizations(context).taskDate,
                         hint:  selectedDate == null
                             ? DateTime.now().dateOnly().formatDate()
                             : '${selectedDate?.formatDate()}',
@@ -83,7 +84,7 @@ class _AddTaskListState extends State<AddTaskList> {
                     Expanded(
                       child: DateTimeFiled(
             
-                        title: 'Task Time',
+                        title: appLocalizations(context).taskTime,
                              hint: selectedTime==null
                             ? TimeOfDay.now().timeOnly().formatTime()
                             : '${selectedTime?.formatTime()}',
@@ -107,7 +108,7 @@ class _AddTaskListState extends State<AddTaskList> {
                   onPressed: (){
                     addTask();
                   }, child: Text(
-                  'Add',
+                  appLocalizations(context).addButton,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeights.bold,
                     color: AppColors.whiteColor

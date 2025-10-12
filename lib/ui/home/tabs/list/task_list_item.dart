@@ -7,6 +7,7 @@ import 'package:todo/core/providers/auth_provider.dart';
 import 'package:todo/core/providers/task_provider.dart';
 import 'package:todo/core/resourses/app_colors.dart';
 import 'package:todo/core/resourses/route_manager.dart';
+import 'package:todo/core/theme/locale_utils.dart';
 import 'package:todo/ui/app_data_utils.dart';
 
 typedef DeleteClick = void Function(Task task);
@@ -109,9 +110,7 @@ class _TasksListItemState extends State<TasksListItem> {
                           ),
                           SizedBox(width: 4),
                           Text(
-                            '${widget.task.isDone == true
-                                ? widget.task.time?.formatTime()
-                                : widget.task.time?.formatTime()}',
+                            TimeOfDay.fromDateTime(DateTime.fromMillisecondsSinceEpoch(widget.task.time??0)).timeOnly().formatTime(),
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],
@@ -137,7 +136,7 @@ class _TasksListItemState extends State<TasksListItem> {
                   },
                   child: widget.task.isDone == true
                       ? Text(
-                          'Done!',
+                          appLocalizations(context).done,
                           style: Theme.of(context).textTheme.displayLarge,
                         )
                       : Icon(Icons.check),
