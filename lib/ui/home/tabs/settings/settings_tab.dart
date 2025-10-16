@@ -20,9 +20,12 @@ class SettingsTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(appLocalizations(context).language, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            appLocalizations(context).language,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           InkWell(
-            onTap: (){
+            onTap: () {
               showLanguageButtonSheet(context);
             },
             child: Container(
@@ -44,7 +47,10 @@ class SettingsTab extends StatelessWidget {
               ),
             ),
           ),
-          Text(appLocalizations(context).theme, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            appLocalizations(context).theme,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           InkWell(
             onTap: () {
               showThemeButtonSheet(context);
@@ -60,7 +66,7 @@ class SettingsTab extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    themeProvider.getThemeTitleChange(),
+                    themeProvider.getThemeTitleChange(context),
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   Icon(Icons.arrow_drop_down_sharp),
@@ -76,10 +82,10 @@ class SettingsTab extends StatelessWidget {
   void showThemeButtonSheet(BuildContext context) {
     showModalBottomSheet(
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusDirectional.only(
-            topStart: Radius.circular(20),
-            topEnd: Radius.circular(20),
-          )
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: Radius.circular(20),
+          topEnd: Radius.circular(20),
+        ),
       ),
       context: context,
       builder: (context) => ThemeButtonSheet(),
@@ -89,15 +95,13 @@ class SettingsTab extends StatelessWidget {
   void showLanguageButtonSheet(BuildContext context) {
     showModalBottomSheet(
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusDirectional.only(
-            topStart: Radius.circular(20),
-            topEnd: Radius.circular(20),
-          )
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: Radius.circular(20),
+          topEnd: Radius.circular(20),
+        ),
       ),
       context: context,
       builder: (context) => LanguageButtonSheet(),
     );
   }
-
-
 }

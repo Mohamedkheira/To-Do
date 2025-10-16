@@ -8,7 +8,7 @@ class LocaleProvider extends ChangeNotifier {
 
   late SharedPreferences prefs;
 
-  LocaleProvider(this.prefs){
+  LocaleProvider(this.prefs) {
     readSavedLocale();
   }
 
@@ -18,19 +18,19 @@ class LocaleProvider extends ChangeNotifier {
     saveData();
   }
 
-  void readSavedLocale()async{
-    currentLanguage = prefs.getString(keyLang)??'en';
+  void readSavedLocale() async {
+    currentLanguage = prefs.getString(keyLang) ?? 'en';
   }
 
-  void saveData()async{
+  void saveData() async {
     await prefs.setString(keyLang, currentLanguage);
   }
+
   String getLocalChange() {
     return currentLanguage == 'en' ? "English" : "العربية";
   }
 
-
-  static LocaleProvider get(BuildContext context){
+  static LocaleProvider get(BuildContext context) {
     return Provider.of<LocaleProvider>(context);
   }
 }

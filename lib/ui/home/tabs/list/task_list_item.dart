@@ -30,9 +30,10 @@ class _TasksListItemState extends State<TasksListItem> {
   late AppAuthProvider authProvider;
   late TaskProvider taskProvider;
 
+
   @override
   Widget build(BuildContext context) {
-    authProvider = Provider.of<AppAuthProvider>(context, listen: false);
+     authProvider = Provider.of<AppAuthProvider>(context, listen: false);
     taskProvider = TaskProvider.getInstance(context);
 
     return Padding(
@@ -126,13 +127,16 @@ class _TasksListItemState extends State<TasksListItem> {
                     elevation: widget.task.isDone == true ? 0 : null,
                   ),
                   onPressed: () {
-                    Task newTask = Task(
+                   Task newTask  = Task(
                       id: widget.task.id,
                       title: widget.task.title,
                       description: widget.task.description,
                       isDone: !(widget.task.isDone = false),
                     );
                     updateTask(newTask);
+                    setState(() {
+
+                    });
                   },
                   child: widget.task.isDone == true
                       ? Text(
