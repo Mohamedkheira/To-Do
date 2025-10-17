@@ -5,72 +5,78 @@ import 'package:todo/core/resourses/font_wights.dart';
 class AppTheme {
   // Light Theme
   static ThemeData lightTheme = ThemeData(
-    scaffoldBackgroundColor: AppColors.lightPrimary,
+    scaffoldBackgroundColor: AppColors.background,
     useMaterial3: false,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.lightPrimary,
       primary: AppColors.lightPrimary,
       secondary: AppColors.secondaryColor,
-      onPrimaryContainer: AppColors.blueColor,
-      onSecondary: Colors.white,
+      onPrimaryContainer: AppColors.lightPrimary,
+      onSecondary: AppColors.whiteColor,
       inversePrimary: AppColors.whiteColor,
       onSurface: AppColors.blackColor,
+      inverseSurface: AppColors.blackColor,
     ),
+
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: Colors.blue,
+      backgroundColor: AppColors.lightPrimary,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(50),
-        side: BorderSide(color: Colors.white, width: 4),
+        side: BorderSide(color: AppColors.whiteColor, width: 4),
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      selectedItemColor: AppColors.blueColor,
-      unselectedItemColor: Colors.grey,
+      selectedItemColor: AppColors.lightPrimary,
+      unselectedItemColor: AppColors.greyColor,
       backgroundColor: Colors.transparent,
       elevation: 0,
       selectedIconTheme: IconThemeData(size: 30),
       unselectedIconTheme: IconThemeData(size: 30),
     ),
 
-    iconTheme: IconThemeData(color: AppColors.blueColor),
+    iconTheme: IconThemeData(color: AppColors.lightPrimary),
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(backgroundColor: AppColors.blueColor),
+      style: ElevatedButton.styleFrom(backgroundColor: AppColors.lightPrimary),
     ),
     appBarTheme: AppBarTheme(
+      elevation: 0,
+      toolbarHeight: 100,
       titleSpacing: 50,
-      toolbarHeight: 150,
-      backgroundColor: AppColors.blueColor,
+      backgroundColor: AppColors.lightPrimary,
+      iconTheme: IconThemeData(
+        color: AppColors.whiteColor,
+      ),
       titleTextStyle: TextStyle(
         fontFamily: 'Poppins',
         fontWeight: FontWeights.bold,
         fontSize: 22,
-        color: Colors.white,
+        color: AppColors.whiteColor,
       ),
     ),
 
     // text Theme light
     textTheme: TextTheme(
       titleLarge: TextStyle(
-        color: Colors.black,
+        color: AppColors.blackColor,
         fontSize: 14,
         fontWeight: FontWeights.bold,
       ),
       headlineMedium: TextStyle(
         fontFamily: 'Inter',
-        color: AppColors.blueColor,
+        color: AppColors.lightPrimary,
         fontSize: 14,
         fontWeight: FontWeights.regular,
       ),
 
       headlineLarge: TextStyle(
         fontFamily: 'Inter',
-        color: AppColors.blueColor,
+        color: AppColors.lightPrimary,
         fontSize: 25,
         fontWeight: FontWeights.regular,
       ),
       headlineSmall: TextStyle(
         fontFamily: 'Inter',
-        color: Colors.black,
+        color: AppColors.blackColor,
         fontSize: 20,
         fontWeight: FontWeights.regular,
       ),
@@ -79,7 +85,7 @@ class AppTheme {
         fontFamily: 'Poppins',
         fontWeight: FontWeights.bold,
         fontSize: 18,
-        color: AppColors.blueColor,
+        color: AppColors.lightPrimary,
       ),
       bodySmall: TextStyle(
         fontFamily: 'Roboto',
@@ -87,27 +93,82 @@ class AppTheme {
         fontSize: 12,
         color: AppColors.textGrey,
       ),
+
+      titleMedium: TextStyle(
+        fontFamily: 'Poppins',
+        fontSize: 18,
+        fontWeight: FontWeights.medium,
+        color: AppColors.whiteColor
+      ),
+      displayMedium: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 18,
+          fontWeight: FontWeights.regular,
+          color: AppColors.whiteColor
+      ),
+      displaySmall:  TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.regular,
+          color: AppColors.lightPrimary
+      ),
+      labelMedium: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.medium,
+          color: AppColors.blackColor
+      ),
+
+      labelLarge: TextStyle(
+        fontFamily: 'Poppins',
+        fontWeight: FontWeights.bold,
+        fontSize: 18,
+        color: AppColors.blackColor,
+      ),
+      titleSmall: TextStyle(
+        fontFamily: 'Inter',
+        color: AppColors.blackColor,
+        fontSize: 20,
+        fontWeight: FontWeights.regular,
+      ),
+
+      displayLarge: TextStyle(
+        fontFamily: 'Poppins',
+        fontWeight: FontWeights.bold,
+        fontSize: 22,
+        color: AppColors.greenColor,
+      ),
+      labelSmall: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 15,
+          fontWeight: FontWeights.bold,
+          color: AppColors.blackColor
+      ),
+
     ),
+
   );
 
   // Dark Theme
   static ThemeData darkTheme = ThemeData(
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(backgroundColor: AppColors.blueColor),
+      style: ElevatedButton.styleFrom(backgroundColor: AppColors.lightPrimary),
     ),
     scaffoldBackgroundColor: AppColors.darkPrimary,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.darkPrimary,
       primary: AppColors.darkPrimary,
       secondary: AppColors.secondaryColor,
-      onPrimaryContainer: AppColors.blueColor,
+      onPrimaryContainer: AppColors.lightPrimary,
       onSecondary: Colors.black,
       inversePrimary: AppColors.blackColor,
       onSurface: AppColors.whiteColor,
+      inverseSurface: AppColors.whiteColor,
+
     ),
     useMaterial3: false,
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: Colors.blue,
+      backgroundColor: AppColors.lightPrimary,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(50),
         side: BorderSide(color: Colors.black, width: 4),
@@ -115,47 +176,51 @@ class AppTheme {
     ),
     appBarTheme: AppBarTheme(
       titleSpacing: 50,
-      toolbarHeight: 150,
-      backgroundColor: Colors.blue,
+      elevation: 0,
+      toolbarHeight: 100,
+      iconTheme: IconThemeData(
+        color: AppColors.blackColor,
+      ),
+      backgroundColor: AppColors.lightPrimary,
       titleTextStyle: TextStyle(
         fontFamily: 'Poppins',
         fontWeight: FontWeights.bold,
         fontSize: 22,
-        color: Colors.black,
+        color: AppColors.blackColor,
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      selectedItemColor: AppColors.blueColor,
-      unselectedItemColor: Colors.white,
+      selectedItemColor: AppColors.lightPrimary,
+      unselectedItemColor: AppColors.whiteColor,
       backgroundColor: Colors.transparent,
       elevation: 0,
       selectedIconTheme: IconThemeData(size: 30),
       unselectedIconTheme: IconThemeData(size: 30),
     ),
-    iconTheme: IconThemeData(color: AppColors.blueColor),
+    iconTheme: IconThemeData(color: AppColors.lightPrimary),
 
     textTheme: TextTheme(
       titleLarge: TextStyle(
         fontFamily: 'Poppins',
-        color: Colors.white,
+        color: AppColors.whiteColor,
         fontSize: 14,
         fontWeight: FontWeights.bold,
       ),
       headlineMedium: TextStyle(
         fontFamily: 'Inter',
-        color: AppColors.blueColor,
+        color: AppColors.lightPrimary,
         fontSize: 14,
         fontWeight: FontWeights.regular,
       ),
       headlineLarge: TextStyle(
         fontFamily: 'Inter',
-        color: AppColors.blueColor,
+        color: AppColors.lightPrimary,
         fontSize: 25,
         fontWeight: FontWeights.regular,
       ),
       headlineSmall: TextStyle(
         fontFamily: 'Inter',
-        color: Colors.white,
+        color: AppColors.whiteColor,
         fontSize: 20,
         fontWeight: FontWeights.regular,
       ),
@@ -164,7 +229,7 @@ class AppTheme {
         fontFamily: 'Poppins',
         fontWeight: FontWeights.bold,
         fontSize: 18,
-        color: AppColors.blueColor,
+        color: AppColors.lightPrimary,
       ),
       bodySmall: TextStyle(
         fontFamily: 'Roboto',
@@ -172,6 +237,60 @@ class AppTheme {
         fontSize: 12,
         color: AppColors.whiteColor,
       ),
+
+      labelLarge: TextStyle(
+        fontFamily: 'Poppins',
+        fontWeight: FontWeights.bold,
+        fontSize: 18,
+        color: AppColors.whiteColor,
+      ),
+      titleSmall: TextStyle(
+        fontFamily: 'Inter',
+        color: AppColors.whiteColor,
+        fontSize: 20,
+        fontWeight: FontWeights.regular,
+      ),
+      displayLarge: TextStyle(
+        fontFamily: 'Poppins',
+        fontWeight: FontWeights.bold,
+        fontSize: 22,
+        color: AppColors.greenColor,
+      ),
+
+
+
+      displayMedium: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 18,
+          fontWeight: FontWeights.regular,
+          color: AppColors.whiteColor
+      ),
+      displaySmall:  TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.regular,
+          color: AppColors.lightPrimary
+      ),
+      labelSmall: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 15,
+          fontWeight: FontWeights.bold,
+          color: AppColors.whiteColor
+      ),
+      labelMedium: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          fontWeight: FontWeights.medium,
+          color: AppColors.whiteColor
+      ),
+      titleMedium: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 18,
+          fontWeight: FontWeights.medium,
+          color: AppColors.whiteColor
+      ),
+
+
     ),
   );
 }

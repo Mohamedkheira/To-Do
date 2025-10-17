@@ -5,11 +5,11 @@ flutter_native_splash:
 
   color: "#DFECDB"
   #background_image: "assets/background.png"
-  image: assets/images/logo.png
+  image: assets/images/icon.png
   # Optional parameters are listed below.  To enable a parameter, uncomment the line by removing
   # the leading # character.
   color_dark: "#060E1E"
-  image_dark: assets/images/logo.png
+  image_dark: assets/images/icon.png
 
   android_gravity: center
 
@@ -45,10 +45,10 @@ flutter_native_splash:
 
     color: "#DFECDB"
 
-    image: assets/images/logo.png
+    image: assets/images/icon.png
 
     color_dark: "#060E1E"
-    image_dark: assets/images/logo.png
+    image_dark: assets/images/icon.png
 
     android_gravity: center
   # Platform specific images can be specified with the following parameters, which will override

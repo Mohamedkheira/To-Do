@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:todo/core/providers/theme_provider.dart';
+import 'package:todo/core/theme/locale_utils.dart';
 
 class ThemeButtonSheet extends StatelessWidget {
   const ThemeButtonSheet({super.key});
@@ -26,15 +27,25 @@ class ThemeButtonSheet extends StatelessWidget {
               themeProvider.getChangeTheme(ThemeMode.light);
             },
             child: themeProvider.isDarkEnabled()
-                ? getUnSelectedItem(context, text: 'light')
-                : getSelectedItem(context, text: 'light'),
+                ? getUnSelectedItem(
+                    context,
+                    text: appLocalizations(context).light,
+                  )
+                : getSelectedItem(
+                    context,
+                    text: appLocalizations(context).light,
+                  ),
           ),
           InkWell(
             onTap: () {
               themeProvider.getChangeTheme(ThemeMode.dark);
             },
-            child:  themeProvider.isDarkEnabled()
-                ?getSelectedItem(context, text: 'Dark'):getUnSelectedItem(context, text: 'Dark'),
+            child: themeProvider.isDarkEnabled()
+                ? getSelectedItem(context, text: appLocalizations(context).dark)
+                : getUnSelectedItem(
+                    context,
+                    text: appLocalizations(context).dark,
+                  ),
           ),
         ],
       ),

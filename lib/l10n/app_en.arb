@@ -1,0 +1,23 @@
+{
+  "todoTitle": "To Do",
+  "arabicTitle": "Arabic",
+  "englishTitle": "English",
+  "language": "Language",
+  "theme": "Theme",
+  "light": "Light",
+  "dark": "Dark",
+  "addTask": "Add New Task",
+  "editeTask": "Edite Task",
+  "titleTask": "enter Your Task Title",
+  "descriptionTask": "enter Your Task details",
+  "addButton": "Add",
+  "taskTime": "Task Time",
+  "taskDate": "Task Date",
+  "applyButton": "Apply",
+  "taskName": "Task Title",
+  "detailsTask": "Details Of Task",
+  "done": "Done!"
+
+
+
+}
